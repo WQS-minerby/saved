@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: saved-system
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: JWT_SECRET
+        sync: false
+    disk:
+      name: saved-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -65,7 +65,13 @@ This app can run on any Node.js host. Use these production settings:
   - `JWT_SECRET=<strong random secret>`
   - `DATA_DIR=<persistent writable folder>`
 
-For Render, this repo includes `render.yaml`. Create a Blueprint from the repo and provide `JWT_SECRET` when prompted. The config stores Excel data in `/var/data`, which should be backed by a persistent disk.
+For Render, this repo includes `render.yaml`. Create a Blueprint from the repo. The free demo config uses:
+
+- `DATA_DIR=/tmp/saved-data`
+- No persistent disk
+- Auto-generated `JWT_SECRET`
+
+This deploys for free, but saved data can reset after redeploys/restarts. For real use, upgrade to persistent storage and set `DATA_DIR=/var/data`.
 
 For a VPS, copy the files, run `npm install`, then run the app with a process manager such as PM2:
 

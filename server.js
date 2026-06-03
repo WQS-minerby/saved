@@ -13,7 +13,7 @@ const DATA_DIR = process.env.DATA_DIR || __dirname;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
 if (IS_PRODUCTION && JWT_SECRET === 'change-this-secret-before-hosting') {
-  throw new Error('Set JWT_SECRET before starting the app in production.');
+  console.warn('JWT_SECRET is not set. Add a strong JWT_SECRET environment variable before real use.');
 }
 
 app.use(express.json());
